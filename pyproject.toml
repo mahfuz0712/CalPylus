@@ -1,15 +1,22 @@
 [build-system]
-requires = [ "setuptools>=80.8.0", "wheel",]
+requires = ["setuptools>=80.8.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "Calpylus"
 version = "0.0.5"
-description = "Calpylus is a powerful calculus toolkit built in Python."
+description = "A Python symbolic mathematics and engineering computation engine."
 readme = "README.md"
-dependencies = [ "setuptools>=80.8.0", "twine>=4.0.2", "matplotlib", "sympy",]
+dependencies = ["setuptools>=80.8.0", "twine>=4.0.2", "matplotlib", "sympy"]
 requires-python = ">=3.9"
-classifiers = [ "Programming Language :: Python :: 3", "Operating System :: OS Independent",]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent"]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn[standard]>=0.27"]
+science = ["numpy>=1.24", "scipy>=1.10"]
+ml = ["numpy>=1.24", "scipy>=1.10", "scikit-learn>=1.3"]
+all = ["fastapi>=0.110", "uvicorn[standard]>=0.27", "numpy>=1.24", "scipy>=1.10", "scikit-learn>=1.3"]
+
 [[project.authors]]
 name = "Mohammad Mahfuz Rahman"
 email = "mahfuzrahman0712@gmail.com"
@@ -21,6 +28,6 @@ text = "MIT"
 Homepage = "https://github.com/mahfuz0712/Calpylus"
 
 [tool.ppb.commands]
-test = "python test.py"
-build = "python setup.py sdist bdist_wheel"
-publish = "twine upload dist/Calpylus-0.0.5*"
+test = "python -m pytest -q"
+build = "python -m build"
+publish = "twine upload dist/*"
