@@ -152,3 +152,48 @@ A: Absolutely. These features are planned in future releases.
 
 > “Mathematics is the music of reason.” — James Joseph Sylvester  
 > Calpylus turns that music into code. 🎶
+
+
+## Engineering & Scientific Computing (new)
+
+CalPylus also provides a growing, framework-independent engineering engine:
+- 3D vector operations and basic mesh generation (box and UV sphere)
+- Classical mechanics: constant-acceleration motion, ideal projectile motion and energy
+- Introductory aerodynamics: dynamic pressure, lift and drag equations
+- Optional FastAPI adapter for React and other HTTP clients
+
+Install optional integrations:
+
+```bash
+pip install "Calpylus[api]"
+pip install "Calpylus[science]"
+pip install "Calpylus[ml]"
+```
+
+Python example:
+
+```python
+from Calpylus.engineering import Vector3, box_mesh, projectile_motion, lift_force
+
+direction = Vector3(3, 4, 0).normalized()
+flight = projectile_motion(speed=80, angle_degrees=35)
+lift = lift_force(1.225, 55, 16.2, 0.8)
+mesh = box_mesh(width=2, height=1, depth=4)
+```
+
+FastAPI integration:
+
+```python
+from Calpylus.api import create_app
+
+app = create_app()
+```
+
+Run with Uvicorn and open `/docs` for the interactive API reference.
+See [Engineering Engine documentation](docs/ENGINEERING_ENGINE.md) for endpoint
+schemas, units, limitations and examples.
+
+**Engineering scope note:** these first calculations are foundational educational
+models, not certified aerospace design or safety-critical solvers. The projectile
+model omits air resistance; aerodynamic lift/drag use supplied coefficients and do
+not perform CFD; generated meshes are geometry data rather than CAD solids.
