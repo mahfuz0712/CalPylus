@@ -29,7 +29,7 @@ def test_accepts_finite_sympy_numbers(value):
 
 @pytest.mark.parametrize(
     "value",
-    [sp.nan, sp.oo, -sp.oo, sp.zoo, sp.Symbol("x", real=True)],
+    [sp.nan, sp.oo, -sp.oo, sp.zoo, sp.Symbol("x")],
 )
 def test_rejects_non_finite_or_unproven_symbolic_values(value):
     assert is_finite(value) is False
